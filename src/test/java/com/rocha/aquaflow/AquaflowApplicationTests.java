@@ -1,4 +1,4 @@
-package com.rocha.aquaflow.aquaflow;
+package com.rocha.aquaflow;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
