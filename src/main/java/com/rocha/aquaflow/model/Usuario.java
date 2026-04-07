@@ -78,5 +78,9 @@ public class Usuario {
     public void setConsumoAtual(Integer consumoAtual) {
         this.consumoAtual = consumoAtual;
     }
+
+    //Set id para os testes
+    public void setId(long l) {
+    }
 }
 

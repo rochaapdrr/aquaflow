@@ -5,6 +5,7 @@ import com.rocha.aquaflow.dto.ConsumoAguaDTO;
 import com.rocha.aquaflow.dto.UsuarioResponseDTO;
 import com.rocha.aquaflow.model.Usuario;
 import com.rocha.aquaflow.repository.UsuarioRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,21 +15,14 @@ import java.util.Optional;
 
 import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
+@RequiredArgsConstructor
 @Service
 public class UsuarioService {
 
-    @Autowired
     private final UsuarioRepository usuarioRepository;
-
-    @Autowired
-    private HistoricoConsumoService historicoConsumoService;
-
+    private final HistoricoConsumoService historicoConsumoService;
     private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
-        this.usuarioRepository = usuarioRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     public Usuario cadastrarNovoUsuario(Usuario novoUsuario) {
         Optional<Usuario> usuarioExistente = usuarioRepository.findByEmail(novoUsuario.getEmail());
