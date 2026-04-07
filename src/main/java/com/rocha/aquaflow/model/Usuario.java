@@ -1,6 +1,7 @@
 package com.rocha.aquaflow.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,9 +18,12 @@ public class Usuario {
 
     private String email;
 
+    @JsonIgnore//Para ser ignorado ao receber um get, protegendo a senha do usuario nas requisições
     private String senha;
 
     private Integer metaEmMl;
+
+    private Integer consumoAtual = 0;
 
     //Construtor vazio obrigatório
     public Usuario(){
@@ -34,32 +38,45 @@ public class Usuario {
 
     //Getters
     public Long getId() {
+
         return id;
     }
     public String getNome() {
+
         return nome;
     }
     public String getEmail() {
+
         return email;
     }
-    public String getSenha() {
+    public String getSenha()
+    {
         return senha;
     }
     public Integer getMetaEmMl() {
         return metaEmMl; }
-
+    public Integer getConsumoAtual() {
+        return consumoAtual;
+    }
 
     //Setters
     public void setEmail(String email) {
+
         this.email = email;
     }
     public void setNome(String nome) {
+
         this.nome = nome;
     }
     public void setSenha(String senha) {
+
         this.senha = senha;
     }
     public void setMetaEmMl(Integer metaEmMl) {
         this.metaEmMl = metaEmMl; }
+
+    public void setConsumoAtual(Integer consumoAtual) {
+        this.consumoAtual = consumoAtual;
+    }
 }
 
