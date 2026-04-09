@@ -2,13 +2,16 @@ package com.rocha.aquaflow.business;
 
 import com.rocha.aquaflow.model.RegistroAgua;
 import com.rocha.aquaflow.repository.RegistroAguaRepository;
+import lombok.Getter;
 import org.springframework.stereotype.Service;
 
 @Service
 public class HidratacaoService {
     private final RegistroAguaRepository repository;
 
+    @Getter
     private int metaDiaria = 0;
+    @Getter
     private int consumido = 0;
 
     public HidratacaoService(RegistroAguaRepository repository) {
@@ -47,12 +50,5 @@ public class HidratacaoService {
         return consumido >= metaDiaria;
     }
 
-    public int getConsumido() {
-        return consumido;
-    }
-
-    public int getMetaDiaria() {
-        return metaDiaria;
-    }
 }
 

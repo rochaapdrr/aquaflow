@@ -1,27 +1,29 @@
 package com.rocha.aquaflow.business;
 
-
 import com.rocha.aquaflow.dto.ConsumoAguaDTO;
+import com.rocha.aquaflow.dto.LoginDTO;
 import com.rocha.aquaflow.dto.UsuarioResponseDTO;
 import com.rocha.aquaflow.model.Usuario;
 import com.rocha.aquaflow.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
-import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @RequiredArgsConstructor
 @Service
 public class UsuarioService {
 
+    @Autowired
+    private final PasswordEncoder passwordEncoder;
+
     private final UsuarioRepository usuarioRepository;
     private final HistoricoConsumoService historicoConsumoService;
-    private final PasswordEncoder passwordEncoder;
+
 
 
     public Usuario cadastrarNovoUsuario(Usuario novoUsuario) {
@@ -30,10 +32,13 @@ public class UsuarioService {
             throw new IllegalArgumentException("Este email já está cadastrado!");
         }
 
-        // Regra 2: Criptografar a senha usando o BCrypt
-        String senhaEncriptada = passwordEncoder.encode(novoUsuario.getSenha());
-        novoUsuario.setSenha(senhaEncriptada); // Trocamos a senha original pela protegida
+        System.out.println("[CADASTRO] Senha pura que veio do Postman: " + novoUsuario.getSenha());
 
+        String senhaEncriptada = passwordEncoder.encode(novoUsuario.getSenha());
+
+        System.out.println(" [CADASTRO] Hash gerado para salvar no Banco: " + senhaEncriptada);
+
+        novoUsuario.setSenha(senhaEncriptada);
         return usuarioRepository.save(novoUsuario);
     }
 
@@ -46,36 +51,46 @@ public class UsuarioService {
         return usuarioRepository.save(usuario); // O save() do Spring entende que, como o ID já existe, ele deve dar um UPDATE no banco
     }
 
-    public UsuarioResponseDTO registrarConsumo(Long id, ConsumoAguaDTO consumoAguaDTO){
+    @Transactional
+    public Usuario registrarConsumo(Long id, Integer consumoEmMl){
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
 
         // 2. Pega o que ele já bebeu e soma com o novo copo d'água
-        int novoConsumo = usuario.getConsumoAtual() + consumoAguaDTO.getQuantidadeEmMl();
-        usuario.setConsumoAtual(novoConsumo);
 
-        // 3. Salva a atualização no banco de dados
-        usuario = usuarioRepository.save(usuario);
+        int consumoAtualizado = (usuario.getConsumoAtual() == null ? 0 : usuario.getConsumoAtual()) + consumoEmMl;
+        usuario.setConsumoAtual(consumoAtualizado);
+        historicoConsumoService.salvarHistorico(usuario, consumoEmMl);
 
-        // 4. Converte a Entidade salva para o DTO de resposta
-        UsuarioResponseDTO response = new UsuarioResponseDTO();
-        response.setId(usuario.getId());
-        response.setNome(usuario.getNome());
-        response.setMetaEmMl(usuario.getMetaEmMl());
-        response.setConsumoAtual(usuario.getConsumoAtual());
-
-        return response;
+        return usuarioRepository.save(usuario);
     }
 
     @Transactional
     public void zerarConsumoDiario(Long id) {
+
         //Procura usuario por id
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(()->new RuntimeException("Usuário não encontrado!"));
+
         //Historico Consumo salva os dados de hoje
         historicoConsumoService.salvarHistorico(usuario, usuario.getConsumoAtual());
+
         //Zera o consumo atual do usuario e salva no repositorio Usuario
         usuario.setConsumoAtual(0);
         usuarioRepository.save(usuario);
     }
+
+    public UsuarioResponseDTO realizarLogin(LoginDTO dados) {
+        Usuario usuario = usuarioRepository.findByEmail(dados.email())
+                .orElseThrow(() -> new RuntimeException("E-mail ou senha incorretos!"));
+        System.out.println("[LOGIN] Senha pura digitada agora no Postman: " + dados.senha());
+        System.out.println("[LOGIN] Senha puxada do Banco de Dados: " + usuario.getSenha());
+
+        if (!passwordEncoder.matches(dados.senha(), usuario.getSenha())) {
+            throw new RuntimeException("E-mail ou senha incorretos!");
+        }
+
+        return new UsuarioResponseDTO(usuario);
+    }
+
 }

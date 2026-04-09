@@ -1,5 +1,6 @@
 package com.rocha.aquaflow.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*; // Se for Spring Boot mais antigo, pode ser javax.persistence.*
 import lombok.Data;
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ public class HistoricoConsumo {
 
     @ManyToOne
     @JoinColumn(name ="usuario_id")
+    @JsonIgnore
     private Usuario usuario;
 
     private Integer quantidadeConsumida;

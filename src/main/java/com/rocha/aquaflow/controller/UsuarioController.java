@@ -1,10 +1,13 @@
 package com.rocha.aquaflow.controller;
 
+import com.rocha.aquaflow.business.HistoricoConsumoService;
 import com.rocha.aquaflow.business.UsuarioService;
 
 
 import com.rocha.aquaflow.dto.ConsumoAguaDTO;
+import com.rocha.aquaflow.dto.LoginDTO;
 import com.rocha.aquaflow.dto.UsuarioResponseDTO;
+import com.rocha.aquaflow.model.HistoricoConsumo;
 import com.rocha.aquaflow.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.rocha.aquaflow.model.Usuario;
@@ -20,12 +23,15 @@ import java.util.stream.Collectors;
 @RequestMapping("/usuarios")
 public class UsuarioController {
 
+    private final HistoricoConsumoService historicoConsumoService;
+
     @Autowired
     private final UsuarioService usuarioService;
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioController(UsuarioService service, UsuarioRepository usuarioRepository) {
+    public UsuarioController(HistoricoConsumoService historicoConsumoService, UsuarioService service, UsuarioRepository usuarioRepository) {
+        this.historicoConsumoService = historicoConsumoService;
         this.usuarioService = service;
         this.usuarioRepository = usuarioRepository;
     }
@@ -72,8 +78,7 @@ public class UsuarioController {
                     dto.setId(usuario.getId());
                     dto.setNome(usuario.getNome());
 
-                    // Cuidado com os nomes que você colocou na Entidade aqui:
-                    dto.setMetaEmMl(usuario.getMetaEmMl()); // ou usuario.getMeta() dependendo de como está na Entidade
+                    dto.setMetaEmMl(usuario.getMetaEmMl());
                     dto.setConsumoAtual(usuario.getConsumoAtual());
 
                     return dto;
@@ -84,13 +89,25 @@ public class UsuarioController {
         return ResponseEntity.ok(listaDeDTOs);
     }
 
-    @PostMapping("/{id}/beber-agua")
-    public ResponseEntity<UsuarioResponseDTO> beberAgua(
-            @PathVariable Long id,
-            @RequestBody ConsumoAguaDTO consumo) {
+    // Buscar usuarios por ID:
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> buscarPorId(@PathVariable Long id) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado"));
 
-        UsuarioResponseDTO usuarioAtualizado = usuarioService.registrarConsumo(id, consumo);
-        return ResponseEntity.ok(usuarioAtualizado);
+        UsuarioResponseDTO dto = new UsuarioResponseDTO();
+        dto.setId(usuario.getId());
+        dto.setNome(usuario.getNome());
+        dto.setMetaEmMl(usuario.getMetaEmMl());
+        dto.setConsumoAtual(usuario.getConsumoAtual());
+
+        return ResponseEntity.ok(dto);
+    }
+
+    @PostMapping("/{id}/beber/{consumoEmMl}")
+    public ResponseEntity<UsuarioResponseDTO> registrarConsumo(@PathVariable Long id, @PathVariable Integer consumoEmMl) {
+        Usuario usuarioAtualizado = usuarioService.registrarConsumo(id, consumoEmMl);
+        return ResponseEntity.ok(new UsuarioResponseDTO(usuarioAtualizado));
     }
 
     @PostMapping("/{id}/zerar-dia")
@@ -98,4 +115,20 @@ public class UsuarioController {
         usuarioService.zerarConsumoDiario(id);
         return ResponseEntity.ok("Consumo salvo no histórico e dia zerado com sucesso!");
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<UsuarioResponseDTO> login(@RequestBody LoginDTO dados) {
+
+        UsuarioResponseDTO response = usuarioService.realizarLogin(dados);
+        return ResponseEntity.ok(response);
+
+    }
+
+    //Rota de mostrar o historico
+    @GetMapping("/{id}/historico")
+    public ResponseEntity<List<HistoricoConsumo>> buscarHistorico(@PathVariable Long id) {
+        List<HistoricoConsumo> lista = historicoConsumoService.buscarPorUsuario(id);
+        return ResponseEntity.ok(lista);
+    }
+
 }

@@ -9,5 +9,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor // Gera um construtor com todos os campos
 
 public class ConsumoAguaDTO {
-    private Integer quantidadeEmMl;
+    private Integer consumoEmMl;
 }

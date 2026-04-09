@@ -2,6 +2,7 @@ package com.rocha.aquaflow.model;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,7 +19,6 @@ public class Usuario {
 
     private String email;
 
-    @JsonIgnore//Para ser ignorado ao receber um get, protegendo a senha do usuario nas requisições
     private String senha;
 
     private Integer metaEmMl;

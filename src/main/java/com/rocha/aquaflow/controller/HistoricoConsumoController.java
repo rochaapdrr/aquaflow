@@ -18,7 +18,7 @@ public class HistoricoConsumoController {
     // Rota que vou usar futuramente no Front-end para montar os gráficos
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<HistoricoConsumo>> buscarHistoricoDoUsuario(@PathVariable Long usuarioId) {
-        List<HistoricoConsumo> historico = historicoConsumoRepository.findByUsuarioId(usuarioId);
+        List<HistoricoConsumo> historico = historicoConsumoRepository.buscarPorUsuarioId(usuarioId);
         return ResponseEntity.ok(historico);
     }
 }
