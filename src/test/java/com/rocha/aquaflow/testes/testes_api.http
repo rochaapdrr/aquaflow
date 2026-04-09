@@ -1,0 +1,22 @@
+### Variáveis
+
+@url = http://localhost:8080
+@usuarioId = 9
+
+### 1. Testar Login
+POST {{url}}/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "leonardocyber@email.com",
+  "senha": "123"
+}
+
+### 2. Registrar Consumo de Água
+POST {{url}}/usuarios/{{usuarioId}}/beber/250
+
+### 3. Buscar Histórico
+GET {{url}}/usuarios/{{usuarioId}}/historico
+
+### 4. Buscar Status do Usuário (Ver se somou no banco)
+GET {{url}}/usuarios/{{usuarioId}}
