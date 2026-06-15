@@ -8,8 +8,8 @@
 
 | Nome | Matrícula |
 |------|-----------|
-| **[SEU NOME COMPLETO]** | [SUA MATRÍCULA] |
-| **Pedro Antonio Falcão** | [MATRÍCULA DO PEDRO] |
+| **[Pedro Oliveira Rocha]** | [22502905] |
+| **Pedro Antonio Falcão** | [22503849] |
 
 ---
 
