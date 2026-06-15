@@ -1,0 +1,17 @@
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\AquaflowApplication.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\business\HidratacaoService.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\business\HistoricoConsumoService.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\business\UsuarioService.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\config\SecurityConfig.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\controller\HidratacaoController.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\controller\HistoricoConsumoController.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\controller\UsuarioController.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\dto\ConsumoAguaDTO.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\dto\LoginDTO.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\dto\UsuarioResponseDTO.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\model\HistoricoConsumo.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\model\RegistroAgua.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\model\Usuario.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\repository\HistoricoConsumoRepository.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\repository\RegistroAguaRepository.java
+C:\Users\USUÁRIO1\Desktop\aquaflow-project\src\main\java\com\rocha\aquaflow\repository\UsuarioRepository.java

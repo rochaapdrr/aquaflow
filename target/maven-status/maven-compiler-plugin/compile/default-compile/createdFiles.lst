@@ -1,0 +1,17 @@
+com\rocha\aquaflow\controller\HistoricoConsumoController.class
+com\rocha\aquaflow\dto\ConsumoAguaDTO.class
+com\rocha\aquaflow\AquaflowApplication.class
+com\rocha\aquaflow\model\Usuario.class
+com\rocha\aquaflow\repository\UsuarioRepository.class
+com\rocha\aquaflow\dto\UsuarioResponseDTO.class
+com\rocha\aquaflow\model\RegistroAgua.class
+com\rocha\aquaflow\business\UsuarioService.class
+com\rocha\aquaflow\repository\HistoricoConsumoRepository.class
+com\rocha\aquaflow\model\HistoricoConsumo.class
+com\rocha\aquaflow\controller\HidratacaoController.class
+com\rocha\aquaflow\business\HistoricoConsumoService.class
+com\rocha\aquaflow\dto\LoginDTO.class
+com\rocha\aquaflow\config\SecurityConfig.class
+com\rocha\aquaflow\repository\RegistroAguaRepository.class
+com\rocha\aquaflow\business\HidratacaoService.class
+com\rocha\aquaflow\controller\UsuarioController.class

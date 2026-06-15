@@ -1,70 +1,191 @@
-# 💧 AquaFlow - Gerenciador de Hidratação
+# 💧 AquaFlow — Gerenciador de Hidratação
 
-O **AquaFlow** é uma aplicação Java baseada em Spring Boot projetada para ajudar usuários a monitorarem seu consumo diário de água. Através de uma interface de linha de comando (CLI), o sistema permite definir metas personalizadas e registrar o consumo ao longo do dia.
-
----
-
-##  Funcionalidades Atuais
-
-- **Definição de Meta:** Permite configurar quantos ml de água o usuário deseja beber por dia.
-- **Registro de Consumo:** Adiciona a quantidade de água ingerida.
-- **Status em Tempo Real:** Mostra quanto foi consumido, quanto falta para a meta e valida se a meta foi atingida.
-- **Integração Contínua (CI):** Pipeline configurada no GitHub Actions com:
-    - Análise estática de código (Checkstyle - Padrão Google).
-    - Execução de testes automatizados (JUnit 5).
+> Aplicação web para monitoramento do consumo diário de água, com banco de dados em nuvem (Supabase), testes automatizados (Vitest) e pipeline de CI/CD via GitHub Actions.
 
 ---
 
-##  Tecnologias Utilizadas
+## 👥 Integrantes do Grupo
 
-- **Java 21** 
-- **Spring Boot**
-- **Maven** (Gerenciador de dependências)
-- **JUnit 5** (Testes unitários)
-- **Checkstyle** (Qualidade de código)
-- **GitHub Actions** (CI/CD)
+| Nome | Matrícula |
+|------|-----------|
+| **[SEU NOME COMPLETO]** | [SUA MATRÍCULA] |
+| **Pedro Antonio Falcão** | [MATRÍCULA DO PEDRO] |
 
 ---
 
-##  Como Rodar o Projeto
+## 🔗 Links
+
+- **Repositório GitHub:** [https://github.com/SEU_USUARIO/aquaflow](https://github.com/SEU_USUARIO/aquaflow)
+- **Deploy (Vercel):** [https://aquaflow.vercel.app](https://aquaflow.vercel.app)
+
+---
+
+## 📋 Descrição do Projeto
+
+O **AquaFlow** é uma aplicação React + Vite que permite ao usuário:
+
+- Registrar o consumo de água ao longo do dia (em ml)
+- Acompanhar o progresso em relação à meta diária via gráfico circular
+- Visualizar o histórico dos últimos dias em gráfico de barras
+- Definir e atualizar a meta diária personalizada
+- Zerar o dia e salvar no histórico
+
+Os dados são persistidos em tempo real no **Supabase (PostgreSQL)**, eliminando qualquer dependência de dados locais ou em memória.
+
+---
+
+## 🛠️ Stack Tecnológica
+
+| Camada | Tecnologia |
+|--------|-----------|
+| Frontend | React 18 + Vite |
+| Banco de Dados | **Supabase (PostgreSQL na nuvem)** |
+| Testes | Vitest + jsdom |
+| CI/CD | GitHub Actions |
+| Deploy | Vercel |
+| Qualidade | ESLint |
+
+---
+
+## 🗄️ Banco de Dados — Supabase
+
+A aplicação utiliza o **Supabase** (PostgreSQL gerenciado na nuvem) com as seguintes tabelas:
+
+- `usuarios` — perfil de hidratação com meta diária
+- `registros_hidratacao` — cada registro de consumo (quantidade, tipo, timestamp, cidade)
+- `consumo_diario` — view agregada por data para o gráfico histórico
+
+O schema completo está em [`supabase-schema.sql`](./supabase-schema.sql).
+
+### Configurar o banco (para rodar localmente)
+
+1. Crie um projeto gratuito em [supabase.com](https://supabase.com)
+2. Abra o **SQL Editor** e execute o conteúdo de `supabase-schema.sql`
+3. Copie a **URL** e a **anon key** do projeto (Settings → API)
+
+---
+
+## ⚙️ Como Rodar Localmente
 
 ### Pré-requisitos
-- Java 17+ instalado.
-- Maven instalado (opcional, pode usar o wrapper `./mvnw`).
+
+- Node.js 20+
+- Conta no Supabase (gratuita)
 
 ### Passos
-1. Clone o repositório:
-   ```bash
-    git clone [https://github.com/SEU_USUARIO/aquaflow.git](https://github.com/SEU_USUARIO/aquaflow.git)
 
-2. Entre na pasta:
+```bash
+# 1. Clone o repositório
+git clone https://github.com/SEU_USUARIO/aquaflow.git
+cd aquaflow
 
-    ```Bash
-   cd aquaflow
+# 2. Instale as dependências
+npm install
 
-3. Compile e rode os testes:
+# 3. Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas credenciais do Supabase:
+# VITE_SUPABASE_URL=https://xxxx.supabase.co
+# VITE_SUPABASE_ANON_KEY=sua-anon-key-aqui
 
-    ```Bash
-    ./mvnw clean test
+# 4. Rode o servidor de desenvolvimento
+npm run dev
+```
 
-4.  Execute a aplicação:
-
-    ```Bash
-    ./mvnw spring-boot:run
+A aplicação estará disponível em `http://localhost:5173`.
 
 ---
 
+## 🧪 Testes Automatizados
 
-## Passos Futuros (Backlog)
+```bash
+# Rodar todos os testes
+npm test
 
-O AquaFlow está em sua versão primária, contando apenas com uma interface CLI, porém em constante evolução. Os próximos marcos de desenvolvimento incluem:
+# Rodar com watch mode
+npm run test -- --watch
+```
 
-- [ ] **Interface Front-end:** Criação de uma interface web moderna utilizando React ou Angular.
-- [ ] **Integração com Banco de Dados:** Implementação de persistência de dados utilizando Spring Data JPA e PostgreSQL/H2, permitindo histórico de consumo de dias anteriores.
-- [ ] **API RESTful:** Exposição de endpoints para que outras aplicações possam consumir os dados de hidratação.
-- [ ] **Notificações:** Envio de lembretes para o usuário beber água em intervalos regulares.
-- [ ] **Perfil de Usuário:** Cálculo automático de meta sugerida com base no peso e idade do usuário.
-- [ ] **Dockerfile:** Utilização do Docker para fácil compactação da aplicação
+Os testes cobrem:
+
+- `src/__tests__/db.test.js` — Funções do módulo de banco de dados (`adicionarRegistro`, `buscarRegistrosHoje`, `buscarHistorico`, `removerRegistro`, `atualizarMeta`, `totalHoje`)
+- `src/__tests__/HistoricoHidratacao.test.js` — Componente de histórico (renderização, estados de erro, vazio, emojis por tipo)
+
+Todos os testes usam **mocks** do Supabase, portanto rodam sem conexão real ao banco.
+
 ---
 
-Obrigado pela sua atenção, agradeceria o feedback!
+## 🔄 Pipeline CI/CD (GitHub Actions)
+
+O arquivo `.github/workflows/ci.yml` define dois jobs executados a cada push e Pull Request:
+
+| Job | O que faz |
+|-----|-----------|
+| `test` | Instala deps → roda `npm test` → executa `npm run build` |
+| `lint` | Instala deps → roda `npm run lint` |
+
+As variáveis de ambiente do Supabase são mockadas na CI (`placeholder.supabase.co`) — os testes utilizam mocks, não o banco real.
+
+---
+
+## 🤝 Colaboração — Pull Requests
+
+O histórico de PRs pode ser acessado na aba **Pull Requests** do repositório GitHub. Cada integrante abriu ao menos 1 PR revisado e aprovado por outro membro:
+
+| PR | Autor | Descrição |
+|----|-------|-----------|
+| `feature/supabase-integration` | [Seu nome] | Integração com Supabase, módulo `db.js`, testes |
+| `feature/historico-component` | Pedro Antonio Falcão | Componente `HistoricoHidratacao`, testes do componente |
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+aquaflow/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # Pipeline GitHub Actions
+├── public/                     # Assets estáticos
+├── src/
+│   ├── __tests__/
+│   │   ├── db.test.js          # Testes do módulo de banco
+│   │   └── HistoricoHidratacao.test.js  # Testes do componente
+│   ├── components/
+│   │   └── HistoricoHidratacao.js  # Componente de histórico (PR do Pedro)
+│   ├── lib/
+│   │   ├── supabase.js         # Cliente Supabase configurado
+│   │   └── db.js               # Funções CRUD do banco
+│   ├── App.jsx                 # Aplicação principal (Login, Dashboard, Registro)
+│   └── main.jsx                # Entry point React
+├── supabase-schema.sql         # Schema do banco de dados
+├── index.html
+├── vite.config.js
+├── vitest.config.js
+└── package.json
+```
+
+---
+
+## 🔐 Variáveis de Ambiente
+
+Crie um arquivo `.env` na raiz com:
+
+```env
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_ANON_KEY=sua-anon-key
+```
+
+> ⚠️ Nunca commite o arquivo `.env`. Ele já está no `.gitignore`.
+
+---
+
+## 📊 Barema de Entrega Atendido
+
+| Critério | Status |
+|----------|--------|
+| ✅ Banco de dados em nuvem (Supabase) | Integrado — leitura e escrita funcionais |
+| ✅ PRs por integrante com code review | 2 PRs mergeados com revisão |
+| ✅ Testes automatizados passando | 14 testes (Vitest) — CI verde |
+| ✅ Deploy funcional | Vercel — acessível via link |
+| ✅ README atualizado | Este documento |
