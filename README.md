@@ -16,7 +16,7 @@
 ## 🔗 Links
 
 - **Repositório GitHub:** [https://github.com/SEU_USUARIO/aquaflow](https://github.com/SEU_USUARIO/aquaflow)
-- **Deploy (Vercel):** [https://aquaflow.vercel.app](https://aquaflow.vercel.app)
+- **Deploy (Vercel):** [https://aquaflow.vercel.app]((https://aquaflow-zeta.vercel.app/))
 
 ---
 
