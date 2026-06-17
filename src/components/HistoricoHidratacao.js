@@ -2,6 +2,7 @@
  * Componente: HistoricoHidratacao
  *
  * Exibe o histórico de consumo dos últimos dias buscado do Supabase.
+ * AUTOR: Pedro Antonio Falcao
  * Este componente foi criado como contribuição separada (PR do colega)
  * para demonstrar trabalho em equipe no projeto AquaFlow.
  *
